@@ -1,0 +1,169 @@
+/* Views: the case cover, the evidence log, exhibit sheets, rulings, the sign-off and print. */
+
+/* Case cover: a folder with a yellow tab; the title at display scale. */
+.cover { position: relative; margin-top: 1.75rem; }
+.cover-tab { position: absolute; top: -1.75rem; left: 0; padding: 0.375rem 1.25rem 0.5rem; border: 3px solid var(--ink); border-bottom: 0; border-radius: var(--radius) var(--radius) 0 0; background: var(--marker); color: var(--marker-ink); }
+.cover-body { display: grid; gap: 1rem; padding: clamp(1.25rem, 4vw, 2.75rem); border: 3px solid var(--ink); border-radius: 0 var(--radius) var(--radius) var(--radius); background: var(--paper); box-shadow: 0 14px 30px var(--shadow); }
+.cover-head { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 1rem; }
+.cover-title { font-size: clamp(3.25rem, 11vw, 7.5rem); line-height: 0.9; text-transform: uppercase; letter-spacing: -0.02em; }
+.cover-stamp { margin-top: 0.75rem; color: var(--tape); }
+.cover-subtitle { font: condensed 700 clamp(1.125rem, 2.4vw, 1.5rem) var(--display); letter-spacing: 0.04em; text-transform: uppercase; }
+.cover-summary { max-width: 40rem; color: var(--ink-2); font-size: 1.125rem; }
+.case-fields { display: grid; grid-template-columns: repeat(auto-fit, minmax(8.5rem, 1fr)); margin: 0.5rem 0 0.75rem; border: 2px solid var(--ink); }
+.case-fields div { padding: 0.5rem 0.75rem; border-right: 1px solid var(--rule); }
+.case-fields div:last-child { border-right: 0; }
+.case-fields dt { color: var(--ink-2); font: condensed 700 0.75rem var(--display); letter-spacing: 0.08em; text-transform: uppercase; }
+.case-fields dd { margin: 0; font-size: 1.0625rem; font-weight: 600; }
+
+/* Evidence log */
+.log { margin-top: 2.75rem; }
+.log-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0.5rem; padding-bottom: 0.625rem; border-bottom: 3px solid var(--ink); }
+.log-head h2 { font-size: 1.75rem; text-transform: uppercase; }
+.log-list { margin: 0; padding: 0; list-style: none; }
+.log-list li { display: grid; grid-template-columns: auto 5.5rem minmax(0, 1fr) auto; align-items: center; gap: 0.25rem 1rem; padding: 0.75rem 0.25rem; border-bottom: 1px solid var(--rule); }
+.log-code { color: var(--ink-2); font-size: 0.875rem; }
+.log-title { font-weight: 650; text-decoration-thickness: 2px; }
+.log-section { grid-column: 3; color: var(--ink-2); font-size: 0.875rem; }
+.log-status { grid-column: 4; grid-row: 1 / span 2; color: var(--ink-2); font-size: 0.875rem; text-align: right; }
+.log-list li.done .log-status { color: var(--ink); font-weight: 600; }
+.log-quiz { background: var(--sunken); }
+
+/* Rail */
+.rail ol { display: flex; flex-wrap: wrap; gap: 0.375rem; margin: 0 0 1.5rem; padding: 0; list-style: none; }
+.rail a { display: grid; place-items: end center; width: 2.75rem; height: 2.75rem; text-decoration: none; }
+.rail a.is-current .tent { transform: translateY(-6px) scale(1.15); }
+.rail a.is-current::after { content: ""; width: 1.25rem; border-top: 3px solid var(--ink); }
+.rail a { grid-template-rows: 1fr auto; }
+@media (max-width: 30rem) { .rail ol { gap: 0.125rem; } .rail a { width: 2.25rem; } }
+
+/* Exhibit sheet */
+.sheet-title { font-size: clamp(2.25rem, 6vw, 4rem); line-height: 0.95; text-transform: uppercase; }
+.custody-strip { display: flex; flex-wrap: wrap; gap: 0.25rem 1.25rem; margin: 0.875rem 0 1.75rem; padding: 0.5rem 0; border-block: 2px solid var(--ink); color: var(--ink-2); font-size: 0.9375rem; }
+.custody-strip .field { color: var(--ink); font-weight: 700; }
+.sheet-stage { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.5rem; align-items: start; }
+.plate-frame { margin: 0; padding: 0.75rem; border: 3px solid var(--ink); border-radius: var(--radius); background: var(--paper); box-shadow: 0 10px 24px var(--shadow); }
+.plate-placard { display: flex; flex-wrap: wrap; gap: 0.25rem 1rem; margin-top: 0.625rem; padding: 0.375rem 0.625rem; border: 2px solid var(--ink); color: var(--ink); font-size: 0.8125rem; font-weight: 700; }
+@media (min-width: 56rem) {
+  .sheet-stage { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); }
+}
+
+/* The examined evidence, full width under the slide; stage and findings side by side when there's room. */
+.sheet-evidence { margin-top: 2rem; }
+@media (min-width: 56rem) {
+  .sheet-evidence .exhibit { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); }
+  .sheet-evidence .exhibit-tape { grid-column: 1 / -1; }
+  .sheet-evidence .findings { border-top: 0; border-left: 3px solid var(--ink); }
+}
+
+.notes { display: grid; gap: 1.25rem; }
+.notes-heading { margin-bottom: 0.5rem; }
+.points { margin: 0; padding: 0; list-style: none; }
+.points li { position: relative; padding: 0.625rem 0 0.625rem 1.5rem; border-bottom: 1px solid var(--rule); }
+/* An ink square, not a number: the only numerals on a sheet are the evidence markers. */
+.points li::before { content: ""; position: absolute; left: 0; top: 1.15rem; width: 0.5rem; height: 0.5rem; background: var(--ink); }
+.remember { padding: 1rem 1.125rem 1.125rem; border: 3px solid var(--ink); border-radius: var(--radius); background: var(--marker); color: var(--marker-ink); }
+.remember-text { font: condensed 700 1.375rem/1.2 var(--display); }
+
+/* Rulings: the note, the choice and the verdict on the left, the exhibit beside them. */
+.ruling-stage { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.25rem; align-items: start; }
+.ruling-act .rulings, .ruling-act .verdict { margin-top: 0; }
+@media (min-width: 56rem) {
+  .ruling-stage { grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); grid-template-areas: "note exhibit" "act exhibit"; grid-template-rows: auto 1fr; }
+  .ruling-stage .case-note { grid-area: note; }
+  .ruling-stage .exhibit { grid-area: exhibit; }
+  .ruling-stage .ruling-act { grid-area: act; }
+  .ruling-stage.no-exhibit { grid-template-columns: minmax(0, 42rem); grid-template-areas: "note" "act"; }
+}
+.case-note { padding: 1rem 1.125rem; border: 2px solid var(--ink); border-radius: var(--radius); background: var(--paper); }
+.case-note-text { margin-top: 0.25rem; font-size: 1.1875rem; line-height: 1.45; }
+.rulings { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(13rem, 100%), 1fr)); gap: 1rem; max-width: 44rem; margin-top: 1.75rem; }
+.ruling-button { display: grid; gap: 0.125rem; justify-items: start; padding: 1rem 1.25rem; border: 4px solid currentColor; border-radius: var(--radius); background: var(--paper); font: inherit; text-align: left; cursor: pointer; }
+.ruling-button.legit { color: var(--cleared); }
+.ruling-button.scam { color: var(--tape); }
+.ruling-button:hover { background: var(--sunken); }
+.ruling-word { font: condensed 700 2rem/1 var(--display); letter-spacing: 0.12em; text-transform: uppercase; }
+.ruling-hint { color: var(--ink-2); font-size: 0.9375rem; }
+.verdict { max-width: 48rem; margin-top: 1.75rem; padding: 1.25rem 1.5rem; border: 3px solid var(--ink); border-radius: var(--radius); background: var(--paper); }
+.verdict:focus { outline: none; }
+.verdict:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
+.verdict-head { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.25rem; margin-bottom: 0.75rem; }
+.verdict-title { font-size: 1.625rem; }
+.verdict-yours { margin-bottom: 0.5rem; color: var(--ink-2); }
+.verdict.wrong { border-color: var(--tape); }
+.verdict-flags-heading { margin: 1rem 0 0.25rem; }
+.flags { margin: 0; padding-left: 1.25rem; }
+.step-nav.end { justify-content: flex-end; }
+@media (prefers-reduced-motion: no-preference) {
+  .verdict .stamp { animation: stamp-press 220ms var(--ease-out) both; }
+}
+/* The ruling stamp presses onto the sheet once. */
+@keyframes stamp-press {
+  from { transform: rotate(-5deg) scale(1.35); opacity: 0; }
+  to { transform: rotate(-5deg) scale(1); opacity: 1; }
+}
+
+/* Results and the sign-off */
+.results-head { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.5rem; }
+.results-score { margin: 1rem 0 1.5rem; font-size: 1.125rem; }
+.results-body { display: grid; gap: 1.5rem; align-items: start; }
+@media (min-width: 64rem) { .results-body { grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); } .results-body .missed { margin-top: 2.75rem; } }
+.cert-section { display: grid; gap: 1rem; margin-bottom: 2rem; }
+.form-row { display: grid; gap: 0.25rem; max-width: 26rem; }
+.form-row label { font-weight: 650; }
+.form-row input { min-height: 2.875rem; padding: 0.375rem 0.75rem; border: 3px solid var(--ink); border-radius: var(--radius); background: var(--paper); color: var(--ink); font: inherit; }
+.certificate { max-width: 44rem; border: 3px solid var(--ink); border-radius: var(--radius); background: var(--paper); box-shadow: 0 14px 30px var(--shadow); }
+.cert-tape { display: flex; justify-content: space-between; gap: 1rem; padding: 0.5rem 1.25rem; background: var(--ink); color: var(--paper); font: condensed 700 0.875rem var(--display); letter-spacing: 0.12em; text-transform: uppercase; }
+.cert-body { position: relative; display: grid; gap: 0.25rem; padding: 2rem 1.75rem 1.5rem; }
+.cert-org { color: var(--ink-2); font-weight: 600; }
+.cert-title { font-size: clamp(2.5rem, 7vw, 3.75rem); line-height: 0.95; text-transform: uppercase; }
+.cert-subtitle { font: condensed 700 1rem var(--display); letter-spacing: 0.06em; text-transform: uppercase; }
+.cert-fields { display: grid; grid-template-columns: 1fr 1fr; margin: 1.5rem 0 0.5rem; border: 2px solid var(--ink); }
+.cert-fields div { padding: 0.625rem 0.875rem; }
+.cert-fields div + div { border-left: 1px solid var(--rule); }
+.cert-fields dt { color: var(--ink-2); font: condensed 700 0.75rem var(--display); letter-spacing: 0.08em; text-transform: uppercase; }
+.cert-fields dd { margin: 0; font-weight: 600; }
+
+.cert-sign { margin-top: 1.25rem; max-width: 22rem; }
+.cert-sign-line { min-height: 2.25rem; padding-bottom: 0.125rem; border-bottom: 2px solid var(--ink); font: condensed 700 1.75rem var(--display); }
+.cert-sign-line.empty { color: var(--ink-2); font-weight: 400; }
+.cert-sign-label { margin-top: 0.25rem; color: var(--ink-2); font: condensed 700 0.75rem var(--display); letter-spacing: 0.08em; text-transform: uppercase; }
+.cert-stamp { justify-self: end; margin-top: 0.5rem; }
+.cert-demo { color: var(--ink-2); font-size: 0.75rem; }
+.missed { margin-top: 1rem; }
+.missed h2 { font-size: 1.5rem; text-transform: uppercase; }
+.missed-list { margin: 0.75rem 0 1.5rem; padding-left: 1.25rem; }
+.missed-list li { margin-bottom: 1rem; }
+.missed-scenario { color: var(--ink-2); }
+.stamp.small { margin-right: 0.375rem; padding: 0 0.375rem; border-width: 2px; font-size: 0.8125rem; transform: rotate(-3deg); }
+
+/* Report it: a chain of custody */
+.report-intro { max-width: 42rem; margin: 1rem 0 2rem; color: var(--ink-2); font-size: 1.125rem; }
+.custody { display: grid; gap: 0; max-width: 46rem; margin: 0; padding: 0; list-style: none; }
+.custody li { position: relative; display: grid; grid-template-columns: auto 1fr; gap: 1rem; padding: 0 0 1.75rem; }
+.custody li:not(:last-child)::before { content: ""; position: absolute; left: 0.8125rem; top: 1.75rem; bottom: 0.25rem; border-left: 3px dashed var(--ink); }
+.custody-title { margin-bottom: 0.25rem; font-size: 1.375rem; }
+
+@media (max-width: 40rem) {
+  .log-list li { grid-template-columns: auto minmax(0, 1fr); }
+  .log-code { grid-column: 2; }
+  .log-title, .log-section { grid-column: 2; }
+  .log-status { grid-column: 2; grid-row: auto; text-align: left; }
+  .cert-fields { grid-template-columns: 1fr; }
+  .cert-fields div + div { border-left: 0; }
+}
+
+/* Print: the certificate alone, ink on paper. */
+@media print {
+  :root { --paper: #fff; --ink: #000; --ink-2: #444; --rule: #888; --marker: #f2c230; }
+  body { background: #fff; }
+  .topbar, .footer, .skip-link, .no-print { display: none !important; }
+  .page { padding: 0; }
+  .certificate { max-width: none; margin-top: 12vh; box-shadow: none; }
+  .cert-tape { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+}
+
+@media (forced-colors: active) {
+  .cover-tab, .remember { border-color: CanvasText; }
+  .ruling-button { border-color: ButtonText; }
+  .cert-tape { border-bottom: 2px solid CanvasText; }
+}

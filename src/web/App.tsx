@@ -9,7 +9,7 @@ import { ReportView } from './views/ReportView.tsx';
 import { ResultsView } from './views/ResultsView.tsx';
 
 const NAV = [
-  { path: '', label: 'Course' },
+  { path: '', label: 'Case file' },
   { path: 'quiz', label: 'Quiz' },
   { path: 'report', label: 'Report it' },
 ] as const;
@@ -38,7 +38,7 @@ export function App() {
 
   let view: ReactNode;
   if (section === 'lesson') {
-    view = <LessonView course={COURSE} index={step(param, COURSE.lessons.length) - 1} update={update} />;
+    view = <LessonView course={COURSE} progress={progress} index={step(param, COURSE.lessons.length) - 1} update={update} />;
   } else if (section === 'quiz') {
     view = <QuizView course={COURSE} index={step(param, COURSE.questions.length) - 1} progress={progress} update={update} />;
   } else if (section === 'results') {
@@ -55,9 +55,8 @@ export function App() {
       <header className="topbar">
         <div className="topbar-inner">
           <a className="brand" href={href()}>
-            <span className="brand-mark" aria-hidden="true" />
-            <span>{COURSE.title}</span>
-            <span className="brand-org">{COURSE.organization}</span>
+            <span className="brand-word">{COURSE.title}</span>
+            <span className="brand-case">Case 001 · {COURSE.organization}</span>
           </a>
           <nav aria-label="Course">
             <ul>

@@ -26,11 +26,11 @@ export function ResultsView({ course, progress, update }: Props) {
   if (!complete) {
     const first = course.questions.findIndex((q) => progress.answers[q.id] === undefined);
     return (
-      <>
-        <h1 tabIndex={-1}>Finish the quiz first</h1>
-        <p>You've answered {Object.keys(progress.answers).length} of {course.questions.length} questions.</p>
-        <p><a className="button primary" href={href('quiz', first + 1)}>Go to question {first + 1}</a></p>
-      </>
+      <section className="results">
+        <h1 className="display sheet-title" tabIndex={-1}>The case is still open</h1>
+        <p className="results-score">You've ruled on {Object.keys(progress.answers).length} of {course.questions.length} questions.</p>
+        <div className="actions"><a className="button primary" href={href('quiz', first + 1)}>Go to question {first + 1}</a></div>
+      </section>
     );
   }
 
@@ -39,17 +39,23 @@ export function ResultsView({ course, progress, update }: Props) {
     go('quiz', 1);
   }
 
+  const needed = Math.ceil((course.passPercent / 100) * result.total);
+
   return (
-    <>
-      <h1 tabIndex={-1}>{result.passed ? 'You passed' : 'Not this time'}</h1>
-      <p className="score">
-        <strong>{result.correct} of {result.total}</strong> correct ({result.percent}%). The pass mark is {course.passPercent}%.
+    <section className="results">
+      <div className="results-head no-print">
+        <h1 className="display sheet-title" tabIndex={-1}>{result.passed ? 'Case closed' : 'Case reopened'}</h1>
+        <p className={`stamp ${result.passed ? 'legit' : 'scam'}`} aria-hidden="true">{result.passed ? 'Passed' : 'Not yet'}</p>
+      </div>
+      <p className="results-score no-print">
+        <strong className="field">{result.correct} of {result.total}</strong> rulings correct ({result.percent}%). The pass mark is {needed} of {result.total}.
       </p>
 
+      <div className="results-body">
       {result.passed ? (
         <section aria-labelledby="cert-heading" className="cert-section">
-          <h2 id="cert-heading">Your certificate</h2>
-          <div className="field no-print">
+          <h2 id="cert-heading" className="sr-only">Your certificate</h2>
+          <div className="form-row no-print">
             <label htmlFor={nameId}>Name on the certificate</label>
             <input
               id={nameId}
@@ -70,27 +76,29 @@ export function ResultsView({ course, progress, update }: Props) {
           </div>
         </section>
       ) : (
-        <p>You need {Math.ceil((course.passPercent / 100) * result.total)} of {result.total}. Review what you missed below, then try again.</p>
+        <p className="no-print">You need {needed} of {result.total}. Review the exhibits below, then rule again.</p>
       )}
 
       {result.missed.length > 0 && (
         <section aria-labelledby="missed-heading" className="missed no-print">
-          <h2 id="missed-heading">{result.passed ? 'The ones you missed' : 'Review these'}</h2>
-          <ol>
+          <h2 id="missed-heading" className="display">{result.passed ? 'The rulings you missed' : 'Review these'}</h2>
+          <ol className="missed-list">
             {result.missed.map((q) => (
               <li key={q.id}>
                 <p className="missed-scenario">{q.scenario}</p>
-                <p><strong>{q.answer === 'scam' ? 'Scam.' : 'Legitimate.'}</strong> {q.explanation}</p>
+                <p><span className={`stamp small ${q.answer}`}>{q.answer === 'scam' ? 'Scam' : 'Legit'}</span> {q.explanation}</p>
               </li>
             ))}
           </ol>
         </section>
       )}
 
+      </div>
+
       <div className="actions no-print">
-        <button type="button" className="button" onClick={retake}>Retake the quiz</button>
+        <button type="button" className="button" onClick={retake}>Rule again</button>
         <a className="button" href={href('report')}>How to report a scam</a>
       </div>
-    </>
+    </section>
   );
 }

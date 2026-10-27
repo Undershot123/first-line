@@ -89,6 +89,27 @@ describe('validation', () => {
   });
 });
 
+describe('evidence markers and plates', () => {
+  it('pins every shipped marker to a part its example has', () => {
+    const c = shipped();
+    const marked = [...c.lessons, ...c.questions].filter((item) => (item.example?.marks.length ?? 0) > 0);
+    assert.ok(marked.length >= 8, 'lessons and scams carry markers');
+    assert.ok(c.questions.filter((q) => q.answer === 'legit').every((q) => (q.example?.marks.length ?? 0) === 0), 'legitimate examples carry no red-flag markers');
+  });
+
+  it('rejects a marker on a part the example does not have', () => {
+    const badLessons = clone(lessons) as { example?: { marks?: { at: string; note: string }[] } }[];
+    badLessons[1]!.example!.marks = [{ at: 'body-9', note: 'Nowhere' }];
+    assert.throws(() => parseCourse({ course, lessons: badLessons, questions }), /marks\[0\]\.at: must be one of: from, subject, body-1/);
+  });
+
+  it('rejects an unknown plate', () => {
+    const badLessons = clone(lessons) as { plate: string }[];
+    badLessons[0]!.plate = 'balloon';
+    assert.throws(() => parseCourse({ course, lessons: badLessons, questions }), /plate: must be one of/);
+  });
+});
+
 describe('scoring', () => {
   const all = (c: Course, wrong: number) =>
     Object.fromEntries(c.questions.map((q, i) => [q.id, i < wrong ? (q.answer === 'scam' ? 'legit' : 'scam') : q.answer]));

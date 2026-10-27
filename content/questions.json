@@ -10,11 +10,25 @@
       "body": [
         "We could not confirm your bank details for this pay period.",
         "Sign in to review them before Friday or your payment may be delayed: Review details"
+      ],
+      "marks": [
+        {
+          "at": "from",
+          "note": "Not {{companyDomain}}"
+        },
+        {
+          "at": "body-2",
+          "note": "Sign in through a link, under a threat about your pay"
+        }
       ]
     },
     "answer": "scam",
     "explanation": "Payroll emails come from {{companyDomain}}, and changes to bank details are made in the payroll system you already use, never from a link in an email.",
-    "redFlags": ["The sender's address is not {{companyDomain}}", "It asks you to sign in through a link", "A threat about your pay to rush you"]
+    "redFlags": [
+      "The sender's address is not {{companyDomain}}",
+      "It asks you to sign in through a link",
+      "A threat about your pay to rush you"
+    ]
   },
   {
     "id": "maintenance-notice",
@@ -39,11 +53,23 @@
     "example": {
       "kind": "sms",
       "sender": "+1 (212) 555-0163",
-      "messages": ["Parcel notice: we couldn't deliver your package. Confirm your address within 24 hours: parcel-redelivery.example/k2x"]
+      "messages": [
+        "Parcel notice: we couldn't deliver your package. Confirm your address within 24 hours: parcel-redelivery.example/k2x"
+      ],
+      "marks": [
+        {
+          "at": "message-1",
+          "note": "A package you did not expect, a short link and a 24-hour deadline"
+        }
+      ]
     },
     "answer": "scam",
     "explanation": "Delivery scams count on most of us expecting a package. Check deliveries in the shipper's own app or by typing its address yourself.",
-    "redFlags": ["A package you weren't expecting", "A short, unfamiliar link", "A 24-hour deadline"]
+    "redFlags": [
+      "A package you weren't expecting",
+      "A short, unfamiliar link",
+      "A 24-hour deadline"
+    ]
   },
   {
     "id": "prompt-in-meeting",
@@ -52,11 +78,24 @@
       "kind": "prompt",
       "app": "Example Co. sign-in",
       "message": "Are you trying to sign in?",
-      "detail": "Unknown location · Windows · just now"
+      "detail": "Unknown location · Windows · just now",
+      "marks": [
+        {
+          "at": "message",
+          "note": "You aren't signing in"
+        },
+        {
+          "at": "detail",
+          "note": "An unknown location"
+        }
+      ]
     },
     "answer": "scam",
     "explanation": "You aren't signing in, so someone else is, with your password. Deny it, report it, and change your password.",
-    "redFlags": ["You didn't start a sign-in", "An unknown location"]
+    "redFlags": [
+      "You didn't start a sign-in",
+      "An unknown location"
+    ]
   },
   {
     "id": "prompt-after-login",
@@ -76,7 +115,11 @@
     "scenario": "Someone calls saying they're from the help desk. They're fixing a problem with your account and need you to read them the code that was just texted to you.",
     "answer": "scam",
     "explanation": "That code is the last thing between an attacker and your account. Real support never asks for it. Hang up and call the help desk at {{helpdeskPhone}}.",
-    "redFlags": ["A request for a sign-in code", "A call you didn't expect", "Urgency about a problem you didn't report"]
+    "redFlags": [
+      "A request for a sign-in code",
+      "A call you didn't expect",
+      "Urgency about a problem you didn't report"
+    ]
   },
   {
     "id": "benefits-link",
@@ -84,11 +127,20 @@
     "example": {
       "kind": "link",
       "shownText": "https://example.com/benefits",
-      "actualUrl": "https://example.com-benefits.example/login"
+      "actualUrl": "https://example.com-benefits.example/login",
+      "marks": [
+        {
+          "at": "actual",
+          "note": "Owned by example.com-benefits.example, not Example Co."
+        }
+      ]
     },
     "answer": "scam",
     "explanation": "Before the first single slash, the name is example.com-benefits.example. That's a different site wearing Example Co.'s name at the front.",
-    "redFlags": ["The real address doesn't match the link text", "The site that owns it isn't {{companyDomain}}"]
+    "redFlags": [
+      "The real address doesn't match the link text",
+      "The site that owns it isn't {{companyDomain}}"
+    ]
   },
   {
     "id": "enrollment-email",
@@ -118,11 +170,30 @@
       "body": [
         "I need a payment sent to a new vendor before the end of the day. I'm boarding a flight, so email only.",
         "Please keep this between us until the deal is announced."
+      ],
+      "marks": [
+        {
+          "at": "from",
+          "note": "A personal address, not {{companyDomain}}"
+        },
+        {
+          "at": "body-1",
+          "note": "An urgent payment to a new vendor"
+        },
+        {
+          "at": "body-2",
+          "note": "A request for secrecy"
+        }
       ]
     },
     "answer": "scam",
     "explanation": "Real payment requests follow the approval process, whoever asks. Check with the executive on a number you already have before doing anything.",
-    "redFlags": ["A personal email address, not {{companyDomain}}", "An urgent payment to a new vendor", "A request for secrecy", "An excuse for why they can't talk"]
+    "redFlags": [
+      "A personal email address, not {{companyDomain}}",
+      "An urgent payment to a new vendor",
+      "A request for secrecy",
+      "An excuse for why they can't talk"
+    ]
   },
   {
     "id": "coworker-chat",
@@ -130,7 +201,9 @@
     "example": {
       "kind": "sms",
       "sender": "Jordan, Marketing (company chat)",
-      "messages": ["Put the slides for tomorrow in our team folder. Shout if anything looks off!"]
+      "messages": [
+        "Put the slides for tomorrow in our team folder. Shout if anything looks off!"
+      ]
     },
     "answer": "legit",
     "explanation": "It's expected, it comes through the company's own chat from someone you know, and it points to a shared folder you already use. No link, no request for anything sensitive.",

@@ -1,8 +1,9 @@
 {
   "id": "security-essentials",
-  "version": 1,
+  "version": 2,
   "organization": "Example Co.",
-  "title": "Security Essentials",
+  "title": "First Line",
+  "subtitle": "Security basics for new hires",
   "summary": "Twenty minutes on the scams that reach real inboxes and phones, how to spot them, and what to do when one reaches you.",
   "durationMinutes": 20,
   "passPercent": 80,

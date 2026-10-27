@@ -1,0 +1,131 @@
+{
+  "title": "Choose the visual world for First Line",
+  "question": "The roll assigned the Case File: every scam is an exhibit and the trainee is the examiner. Keep it, take an alternate, or re-roll.",
+  "options": [
+    {
+      "id": "assigned",
+      "label": "The Case File",
+      "kicker": "THE ROLL",
+      "lineage": "police case files, evidence bags and numbered evidence markers",
+      "thesis": "Every scam is an exhibit; the trainee examines it and rules.",
+      "palette": ["#F2C230", "#141414", "#FFFFFF", "#C8102E", "#B8935A"],
+      "materials": ["numbered evidence-marker tents", "evidence tape", "chain-of-custody forms", "photo scale rulers"],
+      "viewport": "A case-file cover: course title stamped on a folder tab, an evidence log listing the eight exhibits, and one big Open the case action.",
+      "risk": "Turns into crime-show costume if the markers stop pointing at real red flags.",
+      "raised": [
+        { "from": "challenger-seven-segment", "raise": "Designed absence: exhibits not yet examined and questions not yet ruled show as empty marker outlines, drawn as deliberately as the filled ones." },
+        { "from": "challenger-datamatics", "raise": "One face at form density: exhibit numbers, dates and case fields set in one tabular face, like a real custody form." },
+        { "from": "challenger-indoor-sun", "raise": "One light: every exhibit is shot under the same flat evidence-room light; no glows, no gradients, no neon." },
+        { "from": "challenger-night-market", "raise": "Each exhibit keeps its own voice: the email, the text thread, the link and the sign-in prompt stay in their native UI inside the uniform case-file frame." }
+      ],
+      "comp": ".impeccable/mocks/decision/assigned.webp"
+    },
+    {
+      "id": "model-pick",
+      "label": "Know Your Money",
+      "kicker": "IMPECCABLE’S PICK",
+      "lineage": "central-bank counterfeit-detection posters",
+      "thesis": "Check a message the way you check a banknote: feel, look, tilt.",
+      "palette": ["#2F5D50", "#1E2A3A", "#EEF1EC", "#8C6BB1"],
+      "materials": ["guilloché line work", "security thread", "microprint", "UV-reveal violet"],
+      "viewport": "One poster-scale specimen email with numbered security features called out around it.",
+      "risk": "Can read as a bank's brand; the guilloché must stay structure, not wallpaper.",
+      "comp": ".impeccable/mocks/decision/model-pick.webp"
+    },
+    {
+      "id": "challenger-brick-instructions",
+      "label": "Build Instructions",
+      "verdict": "competitive",
+      "lineage": "brick build-instruction booklets",
+      "thesis": "Spotting a scam taught as numbered steps with 1:1 call-outs.",
+      "palette": ["#9FD3F0", "#111111", "#D7261E", "#F7C600"],
+      "materials": ["oversized step numerals", "1:1 call-out boxes", "dashed guide arrows", "ghosted prior steps"],
+      "viewport": "Step 1 spread: a big numeral, the exhibit, and an arrow to the exact part that gives it away.",
+      "case": "Fuses cleanly: lessons become numbered steps and red flags become call-outs; holds clarity, weaker on audience identification.",
+      "risk": "Reads as a toy if the call-outs aren't strict and the copy goes cute.",
+      "comp": ".impeccable/mocks/decision/challenger-brick-instructions.webp",
+      "hero": "https://impeccable.style/worlds/cards/games-toys-physics-play-brick-build-instructions-hero.webp"
+    },
+    {
+      "id": "challenger-sticker-album",
+      "label": "Collector Album",
+      "verdict": "competitive",
+      "lineage": "sticker album spreads",
+      "thesis": "The course as an album you complete: every lesson and ruling a numbered slot.",
+      "palette": ["#E9E4D8", "#1D3557", "#E63946", "#F1FAEE"],
+      "materials": ["ghosted slot outlines", "glossy stickers set proud", "numbered positions"],
+      "viewport": "The album spread with eight lesson slots and ten quiz slots, the empty ones showing what goes there.",
+      "case": "Fuses on progress and the certificate; holds audience identification, weaker on product clarity.",
+      "risk": "Gamification can undercut the seriousness the course needs.",
+      "comp": ".impeccable/mocks/decision/challenger-sticker-album.webp",
+      "hero": "https://impeccable.style/worlds/cards/pop-culture-shelf-sticker-album-spread-hero.webp"
+    },
+    {
+      "id": "challenger-seven-segment",
+      "label": "Seven-Segment Display",
+      "verdict": "declined",
+      "lineage": "LED clocks and price totems",
+      "thesis": "Every state as lit or ghosted segments.",
+      "palette": ["#0B0B0B", "#FF2A1A"],
+      "materials": ["segment mask", "ghost cells"],
+      "viewport": "A course status readout in segment digits.",
+      "case": "Fuses poorly: new hires don't identify with instrument panels.",
+      "kept": "Designed absence: unlit states drawn as deliberately as lit ones.",
+      "risk": "All mood, no lesson.",
+      "hero": "https://impeccable.style/worlds/cards/signals-instruments-seven-segment-alarm-clock-hero.webp"
+    },
+    {
+      "id": "challenger-datamatics",
+      "label": "Data Field",
+      "verdict": "declined",
+      "lineage": "black-and-white data art",
+      "thesis": "Scams as signals in a barcode field.",
+      "palette": ["#000000", "#FFFFFF"],
+      "materials": ["barcode bars", "monospace numerics"],
+      "viewport": "A strobing bar field.",
+      "case": "Fuses poorly: abstract data hides the real artifacts the course teaches.",
+      "kept": "One face at data density.",
+      "risk": "Strobing conflicts with the no-flashing rule.",
+      "hero": "https://impeccable.style/worlds/cards/ikeda-datamatics-hero.webp"
+    },
+    {
+      "id": "challenger-indoor-sun",
+      "label": "Amber Hall",
+      "verdict": "declined",
+      "lineage": "monofrequency light installations",
+      "thesis": "One light flattening everything to amber.",
+      "palette": ["#E8A33A", "#1A1206"],
+      "materials": ["haze", "silhouettes"],
+      "viewport": "A hazy hall with a half sun.",
+      "case": "Fuses poorly: atmosphere without a task.",
+      "kept": "One light: a single, uniform lighting commitment.",
+      "risk": "Low contrast by design.",
+      "hero": "https://impeccable.style/worlds/cards/light-shadow-caustics-indoor-weather-sun-hero.webp"
+    },
+    {
+      "id": "challenger-night-market",
+      "label": "Night Market",
+      "verdict": "declined",
+      "lineage": "night-market signage",
+      "thesis": "Lessons as stalls along a lantern river.",
+      "palette": ["#F2A007", "#0E1116", "#1F6FB2", "#C8102E"],
+      "materials": ["hand-painted signs", "lantern glow"],
+      "viewport": "A street of lesson stalls.",
+      "case": "Fuses poorly: wayfinding a market isn't judging a message.",
+      "kept": "Each stall its own voice: each exhibit keeps its native UI.",
+      "risk": "Visual noise competes with the artifacts.",
+      "hero": "https://impeccable.style/worlds/cards/wayfinding-cartography-signage-night-market-sign-river-hero.webp"
+    }
+  ],
+  "reroll": { "registers": ["safer", "bolder"] },
+  "canon": true,
+  "canonCard": {
+    "label": "The category standard",
+    "thesis": "A corporate course player, executed impeccably.",
+    "palette": ["#FFFFFF", "#1F2937", "#2563EB"],
+    "materials": ["module sidebar", "slide stage", "progress bar"],
+    "viewport": "Module list on the left, the current slide in the middle, Next at the bottom.",
+    "risk": "Indistinguishable from every training portal by design."
+  },
+  "steer": true
+}

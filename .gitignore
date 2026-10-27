@@ -4,3 +4,6 @@ dist/
 .env.*
 .claude/settings.local.json
 .wrangler/
+# Impeccable working files: review screenshots and decision mocks
+.impeccable/review/
+.impeccable/mocks/

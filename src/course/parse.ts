@@ -5,7 +5,7 @@
  */
 import { Reader } from './reader.ts';
 import { fillTokens } from './tokens.ts';
-import { VERDICTS, type Course, type Example, type ExampleKind, type Lesson, type Question } from './types.ts';
+import { PLATES, VERDICTS, type Course, type Example, type ExampleBody, type ExampleKind, type Lesson, type Question } from './types.ts';
 
 export interface CourseFiles {
   course: unknown;
@@ -25,20 +25,43 @@ export class CourseError extends Error {
 
 const EXAMPLE_KINDS: readonly ExampleKind[] = ['email', 'sms', 'link', 'prompt'];
 
-/** One reader per example kind; adding a kind means adding an entry here and a component. */
-const EXAMPLE_READERS: { [K in ExampleKind]: (r: Reader) => Extract<Example, { kind: K }> } = {
+type Unmarked<K extends ExampleKind> = Extract<ExampleBody, { kind: K }>;
+
+/** One reader per example kind; adding a kind means adding an entry here, its targets, and a component. */
+const EXAMPLE_READERS: { [K in ExampleKind]: (r: Reader) => Unmarked<K> } = {
   email: (r) => ({ kind: 'email', fromName: r.text('fromName'), fromAddress: r.text('fromAddress'), subject: r.text('subject'), body: r.texts('body') }),
   sms: (r) => ({ kind: 'sms', sender: r.text('sender'), messages: r.texts('messages') }),
   link: (r) => ({ kind: 'link', shownText: r.text('shownText'), actualUrl: r.text('actualUrl') }),
   prompt: (r) => ({ kind: 'prompt', app: r.text('app'), message: r.text('message'), detail: r.text('detail') }),
 };
 
+/** The parts of each example kind that a marker can point at. */
+export function exampleTargets(example: ExampleBody): string[] {
+  switch (example.kind) {
+    case 'email':
+      return ['from', 'subject', ...example.body.map((_, i) => `body-${i + 1}`)];
+    case 'sms':
+      return ['sender', ...example.messages.map((_, i) => `message-${i + 1}`)];
+    case 'link':
+      return ['shown', 'actual'];
+    case 'prompt':
+      return ['app', 'message', 'detail'];
+  }
+}
+
 function readExample(parent: Reader): Example | null {
   if (!parent.has('example')) return null;
   const r = parent.child('example');
   if (!r.isObject()) return null;
   const kind = r.oneOf('kind', EXAMPLE_KINDS);
-  return kind ? EXAMPLE_READERS[kind](r) : null;
+  if (!kind) return null;
+  const unmarked = EXAMPLE_READERS[kind](r);
+  const targets = exampleTargets(unmarked);
+  const marks = (r.has('marks') ? r.list('marks', { allowEmpty: true }) : []).map((m) => {
+    const at = m.oneOf('at', targets) ?? targets[0]!;
+    return { at, note: m.text('note') };
+  });
+  return { ...unmarked, marks } as Example;
 }
 
 function readTokens(course: unknown, problems: string[]): Record<string, string> {
@@ -72,6 +95,7 @@ export function parseCourse(files: CourseFiles): Course {
     section: r.text('section'),
     title: r.text('title'),
     points: r.texts('points'),
+    plate: r.oneOf('plate', PLATES) ?? 'hook',
     example: readExample(r),
     takeaway: r.text('takeaway'),
   }));
@@ -92,6 +116,7 @@ export function parseCourse(files: CourseFiles): Course {
     version: course.number('version', 1, 1000),
     organization: course.text('organization'),
     title: course.text('title'),
+    subtitle: course.text('subtitle'),
     summary: course.text('summary'),
     durationMinutes: course.number('durationMinutes', 1, 240),
     passPercent: course.number('passPercent', 1, 100),

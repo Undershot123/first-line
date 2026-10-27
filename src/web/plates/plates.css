@@ -1,0 +1,30 @@
+/* Plate fills by role, from the design tokens; the plates carry no colors of their own. */
+.plate { display: block; width: 100%; height: auto; }
+.pl-ground { fill: var(--paper); }
+.pl-grid line { stroke: var(--grid); stroke-width: 1; }
+.pl-ink { stroke-linejoin: round; stroke-linecap: round; }
+.pl-line { fill: none; stroke: var(--ink); stroke-width: 3; }
+.pl-thick { stroke-width: 5; }
+.pl-thin { stroke-width: 2; }
+.pl-dashed { stroke-dasharray: 10 7; }
+.pl-tapeline { fill: none; stroke: var(--tape); }
+.pl-hollow { fill: none; }
+.pl-paper { fill: var(--paper); stroke: var(--ink); stroke-width: 3; }
+.pl-sunk { fill: var(--sunken); stroke: var(--ink); stroke-width: 2; }
+.pl-kraft { fill: var(--kraft); stroke: var(--ink); stroke-width: 3; }
+.pl-tape { fill: var(--tape); stroke: var(--ink); stroke-width: 3; }
+.pl-inkfill { fill: var(--ink); }
+.pl-outline { fill: none; stroke: var(--ink); stroke-width: 1.5; }
+.pl-markerfill { fill: var(--marker); stroke: var(--ink); stroke-width: 3; }
+.pl-markertext { fill: var(--marker-ink); font: 700 15px var(--form); }
+.pl-label { fill: var(--ink); stroke: none; font: 600 11px var(--form); }
+.pl-onTape { fill: var(--tape-ink); }
+
+@media (forced-colors: active) {
+  .pl-ground, .pl-paper, .pl-sunk, .pl-kraft, .pl-markerfill { fill: Canvas; }
+  .pl-tape { fill: CanvasText; }
+  .pl-line, .pl-paper, .pl-sunk, .pl-kraft, .pl-tape, .pl-markerfill, .pl-outline { stroke: CanvasText; }
+  .pl-inkfill, .pl-markertext, .pl-label { fill: CanvasText; }
+  .pl-onTape { fill: Canvas; }
+  .pl-grid line { stroke: GrayText; }
+}
