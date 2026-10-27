@@ -68,3 +68,15 @@ Node 22.18 or later (tests run TypeScript directly through Node's type stripping
 ## How this was made
 
 Designed by Carlos Encinas Guerrero and built with Claude Code, an AI coding agent: he set the requirements and the design and reviewed the result; the agent wrote most of the code and the course text.
+
+## License
+
+The code is under the [MIT License](LICENSE): the course engine, views and styles in `src/`, and the configuration files.
+
+The content is not. It is © 2026 Carlos Encinas Guerrero, all rights reserved:
+
+- the course text in `content/` (lessons, quiz questions, course details)
+- the drawn plates in `src/web/plates/` and the example messages in `src/web/examples/`
+- `PRODUCT.md`, `DESIGN.md` and the text of this README
+
+Where one file holds both, the code is MIT and the words and drawings are not. To make it your own course, replace the content with your own.
