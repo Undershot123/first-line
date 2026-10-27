@@ -1,0 +1,125 @@
+[
+  {
+    "id": "why-people",
+    "section": "The basics",
+    "title": "Why attackers aim at people",
+    "points": [
+      "Most attacks start with a message, not a break-in: an email, text or call that asks you to do something.",
+      "They work through pressure: a deadline, a boss, a threat, or a reward that seems too good to wait on.",
+      "You don't need to be an expert. You need one habit: slow down when a message asks for money, a password, a code, or a click."
+    ],
+    "takeaway": "When a message pushes you to act fast, that's the moment to slow down."
+  },
+  {
+    "id": "phishing-email",
+    "section": "Spotting scams",
+    "title": "Anatomy of a phishing email",
+    "points": [
+      "The sender's name can say anything. Look at the address after it: this one isn't {{companyDomain}}, and it spells \"example\" with a 1.",
+      "A deadline measured in hours is pressure, not policy.",
+      "IT never asks you to confirm a password through a link. Real password changes happen when you sign in yourself."
+    ],
+    "example": {
+      "kind": "email",
+      "fromName": "IT Service Desk",
+      "fromAddress": "it-support@examp1e-helpdesk.example",
+      "subject": "Action required: your password expires today",
+      "body": [
+        "Your Example Co. password expires in 2 hours.",
+        "To keep access to email and files, confirm your account now: Verify my account",
+        "Accounts that are not verified today will be disabled."
+      ]
+    },
+    "takeaway": "Check the address, not the name, and never sign in from a link you didn't ask for."
+  },
+  {
+    "id": "links",
+    "section": "Spotting scams",
+    "title": "Links that lie",
+    "points": [
+      "What a link says and where it goes can be different.",
+      "Before you click, hover over it on a computer, or press and hold on a phone, to see the real address.",
+      "Find the first single slash after https://. The name just before it, read from right to left, tells you who owns the site. Here that's account-verify.example, not Example Co.",
+      "When in doubt, type the address you know or use a bookmark."
+    ],
+    "example": {
+      "kind": "link",
+      "shownText": "https://login.example.com/benefits",
+      "actualUrl": "https://login.example.com.account-verify.example/benefits"
+    },
+    "takeaway": "The owner of a link is the name just before its first single slash."
+  },
+  {
+    "id": "texts-calls",
+    "section": "Spotting scams",
+    "title": "Texts and phone calls",
+    "points": [
+      "Scammers pretend to be a manager or an executive and ask for gift cards, a payment, or a code.",
+      "A new number, plus a reason they can't talk right now, is a classic sign.",
+      "Check by calling the person on a number you already have, or by asking them in person.",
+      "No real work task is paid for in gift cards. They're asked for because they can't be traced or refunded."
+    ],
+    "example": {
+      "kind": "sms",
+      "sender": "+1 (212) 555-0147",
+      "messages": [
+        "Hi, it's Dana from the leadership team. In meetings all day and need a quick favor.",
+        "Can you buy five $100 gift cards for a client? Scratch off the codes and text me photos. I'll pay you back tonight."
+      ]
+    },
+    "takeaway": "Verify unusual requests through a channel you already trust."
+  },
+  {
+    "id": "passwords",
+    "section": "Protecting accounts",
+    "title": "Passwords and passphrases",
+    "points": [
+      "Length beats complexity. Four or more unrelated words make a passphrase that is easy to type and hard to guess.",
+      "Use a different password for every account, so one leak stays one leak.",
+      "Let the company password manager create and remember them for you.",
+      "Never share a password with anyone, including IT. We will never ask for it."
+    ],
+    "takeaway": "Long, unique, and kept in the password manager."
+  },
+  {
+    "id": "sign-in-prompts",
+    "section": "Protecting accounts",
+    "title": "Sign-in prompts you didn't start",
+    "points": [
+      "Multi-factor sign-in stops most account takeovers, even when a password has leaked.",
+      "If a prompt appears and you aren't signing in, someone else has your password.",
+      "Deny it and report it. If prompts keep coming, that's an attack trying to wear you down, not a glitch.",
+      "Never read a sign-in code to anyone. Real support never needs it."
+    ],
+    "example": {
+      "kind": "prompt",
+      "app": "Example Co. sign-in",
+      "message": "Are you trying to sign in?",
+      "detail": "Unknown location · Windows · just now"
+    },
+    "takeaway": "If you didn't start it, deny it and report it."
+  },
+  {
+    "id": "devices",
+    "section": "Everyday habits",
+    "title": "Devices and Wi-Fi",
+    "points": [
+      "Lock your screen whenever you step away: Windows key + L, or Control + Command + Q on a Mac.",
+      "Install updates when you're asked to. Most of them close security holes.",
+      "On public Wi-Fi, turn on the company VPN before you open work apps.",
+      "Don't plug in a USB drive you found, or one that arrived without a reason."
+    ],
+    "takeaway": "Lock it, update it, and keep strangers' drives out of it."
+  },
+  {
+    "id": "mistakes",
+    "section": "Everyday habits",
+    "title": "When something goes wrong",
+    "points": [
+      "Clicked a link or entered your password somewhere odd? Report it right away, then change that password.",
+      "You won't get in trouble for reporting a mistake. Waiting is what turns one click into a real incident.",
+      "The Report it page lists exactly what to do and who to contact."
+    ],
+    "takeaway": "Report first. Worry later."
+  }
+]

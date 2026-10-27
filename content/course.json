@@ -1,0 +1,43 @@
+{
+  "id": "security-essentials",
+  "version": 1,
+  "organization": "Example Co.",
+  "title": "Security Essentials",
+  "summary": "Twenty minutes on the scams that reach real inboxes and phones, how to spot them, and what to do when one reaches you.",
+  "durationMinutes": 20,
+  "passPercent": 80,
+  "contacts": {
+    "securityEmail": "security@example.com",
+    "helpdeskPhone": "(212) 555-0199",
+    "helpdeskHours": "7 a.m. to 7 p.m., Monday to Friday",
+    "reportButton": "Report phishing",
+    "companyDomain": "example.com",
+    "chatChannel": "#it-help"
+  },
+  "report": {
+    "title": "Report it",
+    "intro": "Reporting fast matters more than being sure. A report that turns out to be harmless costs a minute; a scam nobody reports can reach everyone.",
+    "steps": [
+      {
+        "title": "Don't click, reply or forward",
+        "detail": "Leave links and attachments alone. Forwarding a scam to coworkers spreads it, even as a warning."
+      },
+      {
+        "title": "Use the {{reportButton}} button",
+        "detail": "It's in your email toolbar. It sends the message to the security team with the details they need."
+      },
+      {
+        "title": "Clicked or typed something? Say so now",
+        "detail": "Call the help desk at {{helpdeskPhone}} ({{helpdeskHours}}) or email {{securityEmail}}. The first hour matters most, and nobody gets in trouble for reporting their own click."
+      },
+      {
+        "title": "A scam call or text",
+        "detail": "Don't call back the number it gives you. Take a screenshot and send it to {{securityEmail}}, or post it in {{chatChannel}}."
+      },
+      {
+        "title": "A lost laptop or phone",
+        "detail": "Tell the help desk the same day, so the device can be locked and wiped before anyone gets into it."
+      }
+    ]
+  }
+}

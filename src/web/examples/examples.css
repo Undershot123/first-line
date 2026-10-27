@@ -1,0 +1,153 @@
+/* The example artifacts: an email client, a text thread, a link inspector, a sign-in prompt. */
+
+.example {
+  margin: 0;
+  padding: 1rem;
+  border: 1px solid var(--rule);
+  border-radius: var(--radius-lg);
+  background: var(--sunken);
+}
+
+.example-caption {
+  margin-bottom: 0.75rem;
+  color: var(--muted);
+  font-size: 0.8125rem;
+  font-weight: 600;
+}
+
+/* Email */
+.ex-email {
+  overflow: hidden;
+  border: 1px solid var(--rule);
+  border-radius: var(--radius);
+  background: var(--surface);
+  box-shadow: 0 2px 8px var(--shadow);
+}
+
+.ex-email-head {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.875rem 1rem 0.5rem;
+}
+
+.ex-avatar {
+  display: grid;
+  flex-shrink: 0;
+  place-items: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: 50%;
+  background: var(--avatar);
+  color: var(--avatar-ink);
+  font-size: 0.8125rem;
+  font-weight: 700;
+}
+
+.ex-email-from { display: grid; min-width: 0; }
+.ex-email-name { font-weight: 650; }
+.ex-email-address { color: var(--muted); font-size: 0.875rem; overflow-wrap: anywhere; }
+
+.ex-email-subject {
+  margin: 0;
+  padding: 0 1rem 0.75rem;
+  border-bottom: 1px solid var(--rule);
+  font-size: 1.0625rem;
+  font-weight: 650;
+}
+
+.ex-email-body { padding: 0.25rem 1rem 0.5rem; }
+.ex-email-body p { margin: 0.625rem 0; }
+
+/* Text messages */
+.ex-sms {
+  max-width: 24rem;
+  margin-inline: auto;
+  padding: 0.875rem;
+  border: 1px solid var(--rule);
+  border-radius: 1.25rem;
+  background: var(--surface);
+}
+
+.ex-sms-sender {
+  margin: 0 0 0.75rem;
+  color: var(--muted);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  text-align: center;
+}
+
+.ex-sms-thread {
+  display: grid;
+  gap: 0.375rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ex-bubble {
+  max-width: 88%;
+  padding: 0.5rem 0.75rem;
+  border-radius: 1.125rem 1.125rem 1.125rem 0.25rem;
+  background: var(--bubble);
+  color: var(--bubble-ink);
+}
+
+/* Link inspector */
+.ex-link {
+  display: grid;
+  gap: 0.5rem;
+  padding: 0.875rem 1rem;
+  border: 1px solid var(--rule);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+
+.ex-link-row { display: grid; gap: 0.125rem; margin: 0; }
+.ex-link-label { color: var(--muted); font-size: 0.8125rem; font-weight: 600; }
+.ex-link-shown { color: var(--link); text-decoration: underline; text-underline-offset: 0.2em; overflow-wrap: anywhere; }
+
+.ex-link-actual {
+  padding: 0.375rem 0.5rem;
+  border-radius: 6px;
+  background: var(--code-bg);
+  font-family: var(--mono);
+  font-size: 0.875rem;
+  overflow-wrap: anywhere;
+}
+
+/* Sign-in prompt */
+.ex-prompt {
+  max-width: 20rem;
+  margin-inline: auto;
+  padding: 1.25rem 1.25rem 1rem;
+  border: 1px solid var(--rule);
+  border-radius: 1rem;
+  background: var(--surface);
+  box-shadow: 0 6px 20px var(--shadow);
+  text-align: center;
+}
+
+.ex-prompt-app { margin: 0; color: var(--muted); font-size: 0.8125rem; font-weight: 600; }
+.ex-prompt-message { margin: 0.5rem 0 0.25rem; font-size: 1.125rem; font-weight: 700; }
+.ex-prompt-detail { margin: 0; color: var(--muted); font-size: 0.875rem; }
+
+.ex-prompt-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.5rem;
+  margin-top: 1rem;
+}
+
+.ex-prompt-button {
+  padding: 0.5rem;
+  border: 1px solid var(--rule);
+  border-radius: 0.625rem;
+  font-weight: 600;
+}
+
+.ex-prompt-button.approve { border-color: var(--accent); background: var(--accent); color: var(--accent-ink); }
+
+@media (forced-colors: active) {
+  .ex-bubble, .ex-prompt-button, .ex-link-actual { border: 1px solid CanvasText; }
+}

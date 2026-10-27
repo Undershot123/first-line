@@ -1,0 +1,139 @@
+[
+  {
+    "id": "payroll-form",
+    "scenario": "An email asks you to sign in and review your updated direct deposit details before payday.",
+    "example": {
+      "kind": "email",
+      "fromName": "Payroll",
+      "fromAddress": "payroll@example-co-payroll.example",
+      "subject": "Direct deposit update needed before Friday",
+      "body": [
+        "We could not confirm your bank details for this pay period.",
+        "Sign in to review them before Friday or your payment may be delayed: Review details"
+      ]
+    },
+    "answer": "scam",
+    "explanation": "Payroll emails come from {{companyDomain}}, and changes to bank details are made in the payroll system you already use, never from a link in an email.",
+    "redFlags": ["The sender's address is not {{companyDomain}}", "It asks you to sign in through a link", "A threat about your pay to rush you"]
+  },
+  {
+    "id": "maintenance-notice",
+    "scenario": "An email from IT tells you about planned maintenance this weekend.",
+    "example": {
+      "kind": "email",
+      "fromName": "Example Co. IT",
+      "fromAddress": "it@example.com",
+      "subject": "Planned maintenance on Saturday night",
+      "body": [
+        "Email will be unavailable from 10 to 11 p.m. on Saturday while we install updates.",
+        "Nothing to do on your part. Questions? Ask in {{chatChannel}}."
+      ]
+    },
+    "answer": "legit",
+    "explanation": "It comes from {{companyDomain}}, asks for nothing, has no link to sign in, and points you to a channel you already know.",
+    "redFlags": []
+  },
+  {
+    "id": "parcel-text",
+    "scenario": "You get a text about a package you weren't expecting.",
+    "example": {
+      "kind": "sms",
+      "sender": "+1 (212) 555-0163",
+      "messages": ["Parcel notice: we couldn't deliver your package. Confirm your address within 24 hours: parcel-redelivery.example/k2x"]
+    },
+    "answer": "scam",
+    "explanation": "Delivery scams count on most of us expecting a package. Check deliveries in the shipper's own app or by typing its address yourself.",
+    "redFlags": ["A package you weren't expecting", "A short, unfamiliar link", "A 24-hour deadline"]
+  },
+  {
+    "id": "prompt-in-meeting",
+    "scenario": "You're in a meeting with your laptop closed when this appears on your phone.",
+    "example": {
+      "kind": "prompt",
+      "app": "Example Co. sign-in",
+      "message": "Are you trying to sign in?",
+      "detail": "Unknown location · Windows · just now"
+    },
+    "answer": "scam",
+    "explanation": "You aren't signing in, so someone else is, with your password. Deny it, report it, and change your password.",
+    "redFlags": ["You didn't start a sign-in", "An unknown location"]
+  },
+  {
+    "id": "prompt-after-login",
+    "scenario": "You've just typed your password into the company sign-in page yourself, and this appears a second later.",
+    "example": {
+      "kind": "prompt",
+      "app": "Example Co. sign-in",
+      "message": "Are you trying to sign in?",
+      "detail": "Your city · Windows · just now"
+    },
+    "answer": "legit",
+    "explanation": "You started this sign-in a moment ago, from a page you reached yourself, and the details match where you are. Approving it is right.",
+    "redFlags": []
+  },
+  {
+    "id": "helpdesk-call",
+    "scenario": "Someone calls saying they're from the help desk. They're fixing a problem with your account and need you to read them the code that was just texted to you.",
+    "answer": "scam",
+    "explanation": "That code is the last thing between an attacker and your account. Real support never asks for it. Hang up and call the help desk at {{helpdeskPhone}}.",
+    "redFlags": ["A request for a sign-in code", "A call you didn't expect", "Urgency about a problem you didn't report"]
+  },
+  {
+    "id": "benefits-link",
+    "scenario": "A message about open enrollment includes this link. Its text looks like the company's benefits site.",
+    "example": {
+      "kind": "link",
+      "shownText": "https://example.com/benefits",
+      "actualUrl": "https://example.com-benefits.example/login"
+    },
+    "answer": "scam",
+    "explanation": "Before the first single slash, the name is example.com-benefits.example. That's a different site wearing Example Co.'s name at the front.",
+    "redFlags": ["The real address doesn't match the link text", "The site that owns it isn't {{companyDomain}}"]
+  },
+  {
+    "id": "enrollment-email",
+    "scenario": "HR sends a reminder about open enrollment.",
+    "example": {
+      "kind": "email",
+      "fromName": "Example Co. HR",
+      "fromAddress": "hr@example.com",
+      "subject": "Open enrollment starts Monday",
+      "body": [
+        "Open enrollment runs from Monday through the end of the month.",
+        "Go to the benefits portal from the intranet home page, as usual. There's nothing to do today."
+      ]
+    },
+    "answer": "legit",
+    "explanation": "It's from {{companyDomain}}, gives you time, and tells you to use the route you already know instead of a link.",
+    "redFlags": []
+  },
+  {
+    "id": "executive-favor",
+    "scenario": "An email that looks like it's from a company executive arrives late on a Friday.",
+    "example": {
+      "kind": "email",
+      "fromName": "Dana, Leadership Team",
+      "fromAddress": "dana.exec.office@freemail.example",
+      "subject": "Quick favor, are you at your desk?",
+      "body": [
+        "I need a payment sent to a new vendor before the end of the day. I'm boarding a flight, so email only.",
+        "Please keep this between us until the deal is announced."
+      ]
+    },
+    "answer": "scam",
+    "explanation": "Real payment requests follow the approval process, whoever asks. Check with the executive on a number you already have before doing anything.",
+    "redFlags": ["A personal email address, not {{companyDomain}}", "An urgent payment to a new vendor", "A request for secrecy", "An excuse for why they can't talk"]
+  },
+  {
+    "id": "coworker-chat",
+    "scenario": "A coworker you work with every day sends this in the company chat, a few hours before your meeting together.",
+    "example": {
+      "kind": "sms",
+      "sender": "Jordan, Marketing (company chat)",
+      "messages": ["Put the slides for tomorrow in our team folder. Shout if anything looks off!"]
+    },
+    "answer": "legit",
+    "explanation": "It's expected, it comes through the company's own chat from someone you know, and it points to a shared folder you already use. No link, no request for anything sensitive.",
+    "redFlags": []
+  }
+]
