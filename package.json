@@ -1,6 +1,6 @@
 {
   "name": "security-awareness-module",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "private": true,
   "description": "A security awareness course for new hires: short lessons, a scam-or-legit quiz and a printable certificate. All content lives in JSON.",
   "type": "module",
