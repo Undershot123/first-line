@@ -1,6 +1,6 @@
 // Cloudflare Workers, static assets only: serves the built course from dist/. No Worker script.
 {
-  "name": "security-awareness-module",
+  "name": "first-line",
   "compatibility_date": "2026-10-01",
   "assets": {
     "directory": "./dist",
